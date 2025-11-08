@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelly Work OS - Calendar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/common.css">
+    <style>
+        :root {
+            --primary: #6C5CE7;
+            --primary-light: #A29BFE;
+            --secondary: #00B894;
+            --accent: #FDCB6E;
+            --danger: #FF7675;
+            --dark: #2D3436;
+            --light: #F5F6FA;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --shadow: 0 10px 30px rgba(108, 92, 231, 0.2);
+            --sidebar-width: 250px;
+            --header-height: 70px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: white;
+            border-right: 1px solid #e6e9ef;
+            height: 100vh;
+            position: fixed;
+            overflow-y: auto;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .logo {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #e6e9ef;
+            height: var(--header-height);
+        }
+
+        .logo-icon {
+            font-size: 24px;
+            margin-right: 10px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-section {
+            padding: 15px 0;
+            border-bottom: 1px solid #e6e9ef;
+        }
+
+        .nav-section h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #7b8793;
+            padding: 0 20px;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: #5a677d;
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(108, 92, 231, 0.05);
+            color: var(--primary);
+        }
+
+        .nav-item.active:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--primary);
+            border-radius: 0 4px 4px 0;
+        }
+
+        .nav-item i {
+            width: 24px;
+            margin-right: 12px;
+            font-size: 18px;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            height: var(--header-height);
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            border-bottom: 1px solid #e6e9ef;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: #f5f7fb;
+            border-radius: 8px;
+            padding: 8px 15px;
+            width: 300px;
+        }
+
+        .search-bar i {
+            color: #7b8793;
+            margin-right: 10px;
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+        }
+
+        .notification-icon {
+            position: relative;
+            margin-right: 20px;
+            color: #5a677d;
+            cursor: pointer;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger);
+            color: white;
+            font-size: 10px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-role {
+            font-size: 12px;
+            color: #7b8793;
+        }
+
+        /* Calendar Content */
+        .calendar-content {
+            padding: 30px;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .calendar-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .calendar-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .view-toggle {
+            display: flex;
+            background: #f5f7fb;
+            border-radius: 8px;
+            padding: 4px;
+        }
+
+        .toggle-option {
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .toggle-option.active {
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f7fb;
+            color: #5a677d;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .current-date {
+            font-weight: 600;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .add-event-btn {
+            padding: 10px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .add-event-btn:hover {
+            background: var(--primary-light);
+        }
+
+        /* Calendar Grid */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .weekday {
+            text-align: center;
+            font-weight: 600;
+            color: #7b8793;
+            padding: 10px;
+            font-size: 14px;
+        }
+
+        .calendar-day {
+            background: white;
+            border-radius: 8px;
+            min-height: 120px;
+            padding: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .calendar-day:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .day-number {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .other-month {
+            opacity: 0.3;
+        }
+
+        .today .day-number {
+            width: 30px;
+            height: 30px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .event {
+            background: rgba(108, 92, 231, 0.1);
+            border-left: 3px solid var(--primary);
+            border-radius: 4px;
+            padding: 5px;
+            margin-bottom: 5px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .event.meeting {
+            border-left-color: var(--secondary);
+            background: rgba(0, 184, 148, 0.1);
+        }
+
+        .event.reminder {
+            border-left-color: var(--accent);
+            background: rgba(253, 203, 110, 0.1);
+        }
+
+        .event-title {
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .event-time {
+            color: #7b8793;
+            font-size: 11px;
+        }
+
+        /* Event Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(45, 52, 54, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #7b8793;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e6e9ef;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1px solid #e6e9ef;
+            color: #5a677d;
+        }
+
+        .btn-outline:hover {
+            background: #f5f7fb;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+        }
+
+        /* Upcoming Events */
+        .upcoming-events {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .event-list {
+            list-style: none;
+        }
+
+        .event-item {
+            display: flex;
+            padding: 15px 0;
+            border-bottom: 1px solid #e6e9ef;
+        }
+
+        .event-item:last-child {
+            border-bottom: none;
+        }
+
+        .event-date {
+            min-width: 60px;
+            text-align: center;
+            margin-right: 15px;
+        }
+
+        .event-day {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .event-month {
+            font-size: 12px;
+            color: #7b8793;
+            text-transform: uppercase;
+        }
+
+        .event-details {
+            flex: 1;
+        }
+
+        .event-name {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .event-info {
+            font-size: 14px;
+            color: #7b8793;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .calendar-grid {
+                grid-template-columns: repeat(7, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .calendar-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .calendar-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .search-bar {
+                width: 200px;
+            }
+            
+            .user-info {
+                display: none;
+            }
+            
+            .calendar-grid {
+                gap: 5px;
+            }
+            
+            .calendar-day {
+                min-height: 80px;
+                padding: 5px;
+            }
+            
+            .day-number {
+                font-size: 14px;
+            }
+            
+            .event {
+                font-size: 10px;
+                padding: 3px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 0 15px;
+            }
+            
+            .search-bar {
+                display: none;
+            }
+            
+            .view-toggle {
+                flex-wrap: wrap;
+            }
+            
+            .calendar-weekdays {
+                display: none;
+            }
+            
+            .calendar-grid {
+                grid-template-columns: repeat(1, 1fr);
+            }
+            
+            .calendar-day {
+                min-height: auto;
+                padding: 15px;
+            }
+            
+            .other-month {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-brain"></i></div>
+            <div class="logo-text">Kelly</div>
+        </div>
+        
+        <div class="nav-section">
+            <h3>Main</h3>
+            <a href="LANDING PAGE.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="analytic page.html" class="nav-item">
+                <i class="fas fa-chart-pie"></i>
+                <span>Analytics</span>
+            </a>
+        </div>
+        
+        <div class="nav-section">
+            <h3>Work</h3>
+            <a href="task.html" class="nav-item">
+                <i class="fas fa-tasks"></i>
+                <span>Tasks</span>
+            </a>
+            <a href="projects.html" class="nav-item">
+                <i class="fas fa-project-diagram"></i>
+                <span>Projects</span>
+            </a>
+            <a href="calender.html" class="nav-item active">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Calendar</span>
+            </a>
+        </div>
+        
+        <div class="nav-section">
+            <h3>Finance</h3>
+            <a href="accounts.html" class="nav-item">
+                <i class="fas fa-dollar-sign"></i>
+                <span>Accounts</span>
+            </a>
+            <a href="invoice.html" class="nav-item">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>Invoices</span>
+            </a>
+            <a href="payments.html" class="nav-item">
+                <i class="fas fa-money-check-alt"></i>
+                <span>Payments</span>
+            </a>
+        </div>
+        
+        <div class="nav-section">
+            <h3>People</h3>
+            <a href="team.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Team</span>
+            </a>
+            <a href="hr.html" class="nav-item">
+                <i class="fas fa-address-card"></i>
+                <span>HR</span>
+            </a>
+            <a href="clients.html" class="nav-item">
+                <i class="fas fa-user-friends"></i>
+                <span>Clients</span>
+            </a>
+        </div>
+        
+        <div class="nav-section">
+            <h3>Content</h3>
+            <a href="files.html" class="nav-item">
+                <i class="fas fa-file-alt"></i>
+                <span>Files</span>
+            </a>
+            <a href="reports.html" class="nav-item">
+                <i class="fas fa-chart-bar"></i>
+                <span>Reports</span>
+            </a>
+        </div>
+        
+        <div class="nav-section">
+            <h3>Admin</h3>
+            <a href="settings.html" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="invoices-content">
+            <div class="section-header">
+                <h1 class="section-title">Calendar</h1>
+            </div>
+            <div style="background:white; border-radius:12px; padding:30px;">
+                <!-- Embedded interactive calendar (replaces iframe) -->
+                <div class="calendar-content">
+                    <div class="calendar-header">
+                        <div style="display:flex;align-items:center;gap:10px;">
+                            <button id="prev-month" class="nav-btn"><i class="fas fa-chevron-left"></i></button>
+                            <div class="current-date" id="current-month">Month Year</div>
+                            <button id="next-month" class="nav-btn"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div class="calendar-controls">
+                            <div class="view-toggle">
+                                <div class="toggle-option active">Month</div>
+                                <div class="toggle-option">Week</div>
+                            </div>
+                            <button id="add-event" class="add-event-btn"><i class="fas fa-plus"></i> Add Event</button>
+                        </div>
+                    </div>
+
+                    <div class="calendar-weekdays">
+                        <div class="weekday">Sun</div>
+                        <div class="weekday">Mon</div>
+                        <div class="weekday">Tue</div>
+                        <div class="weekday">Wed</div>
+                        <div class="weekday">Thu</div>
+                        <div class="weekday">Fri</div>
+                        <div class="weekday">Sat</div>
+                    </div>
+
+                    <div class="calendar-grid" id="calendar-days" aria-label="Calendar days grid"></div>
+                </div>
+             </div>
+         </div>
+     </div>
+     
+     <!-- Add Event Modal -->
+     <div class="modal" id="event-modal">
+         <div class="modal-content">
+             <div class="modal-header">
+                 <h2 class="modal-title">Add New Event</h2>
+                 <button class="close-modal">&times;</button>
+             </div>
+             <form id="event-form">
+                 <div class="form-group">
+                     <label class="form-label">Event Title</label>
+                     <input type="text" class="form-control" placeholder="Enter event title">
+                 </div>
+                 <div class="form-group">
+                     <label class="form-label">Date</label>
+                     <input type="date" class="form-control">
+                 </div>
+                 <div class="form-group">
+                     <label class="form-label">Time</label>
+                     <input type="time" class="form-control">
+                 </div>
+                 <div class="form-group">
+                     <label class="form-label">Description</label>
+                     <textarea class="form-control" rows="3" placeholder="Enter event description"></textarea>
+                 </div>
+                 <div class="form-actions">
+                     <button type="button" class="btn btn-outline" id="cancel-event">Cancel</button>
+                     <button type="submit" class="btn btn-primary">Save Event</button>
+                 </div>
+             </form>
+         </div>
+     </div>
+
+    <!-- Invoice / Payment Modal (for follow-ups) -->
+    <div class="modal" id="invoice-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Invoice Details</h2>
+                <button class="close-modal" data-target="#invoice-modal">&times;</button>
+            </div>
+            <div id="invoice-body">
+                <!-- populated by JS -->
+            </div>
+            <div class="form-actions" style="margin-top:20px;">
+                <button class="btn btn-outline" id="close-invoice">Close</button>
+                <button class="btn btn-primary" id="follow-up-btn">Mark Followed Up</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Google Calendar + invoices + export integration
+        document.addEventListener('DOMContentLoaded', function () {
+            const calendarDays = document.getElementById('calendar-days');
+            const currentMonthElement = document.getElementById('current-month');
+            const prevMonthBtn = document.getElementById('prev-month');
+            const nextMonthBtn = document.getElementById('next-month');
+            const addEventBtn = document.getElementById('add-event');
+            const eventModal = document.getElementById('event-modal');
+            const invoiceModal = document.getElementById('invoice-modal');
+            const invoiceBody = document.getElementById('invoice-body');
+            const closeModalButtons = document.querySelectorAll('.close-modal');
+            const cancelEventBtn = document.getElementById('cancel-event');
+            const eventForm = document.getElementById('event-form');
+
+            // Configure these with your Google API key and calendar ID (public calendar works with API key)
+            const GOOGLE_API_KEY = ''; // <-- add your API key here
+            const CALENDAR_ID = '';    // <-- add calendar id e.g. example@gmail.com or group.calendar.google.com
+
+            let currentDate = new Date();
+            let currentMonth = currentDate.getMonth();
+            let currentYear = currentDate.getFullYear();
+
+            // Local invoices and product movements (replace with fetch to your backend)
+            const invoices = [
+                { id: 'INV-1001', client: 'Acme Co', amount: 1250.00, due: '2025-11-15', status: 'unpaid', notes: '', followedUp: false },
+                { id: 'INV-1002', client: 'Bright Inc', amount: 650.00, due: '2025-11-08', status: 'unpaid', notes: '', followedUp: false }
+            ];
+
+            const productMovements = [
+                { sku: 'P-100', name: 'Widget A', qty: 10, date: '2025-11-08', type: 'in' },
+                { sku: 'P-101', name: 'Widget B', qty: 3, date: '2025-11-08', type: 'out' },
+                { sku: 'P-100', name: 'Widget A', qty: 5, date: '2025-11-15', type: 'out' }
+            ];
+
+            // mergedEvents will contain local events + gcal events for the visible month
+            let mergedEvents = [];
+
+            const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+            function initCalendar() {
+                updateCalendar();
+
+                prevMonthBtn.addEventListener('click', () => changeMonth(-1));
+                nextMonthBtn.addEventListener('click', () => changeMonth(1));
+
+                addEventBtn.addEventListener('click', () => eventModal.style.display = 'flex');
+                closeModalButtons.forEach(b => b.addEventListener('click', () => {
+                    eventModal.style.display = 'none';
+                    invoiceModal.style.display = 'none';
+                }));
+                cancelEventBtn.addEventListener('click', closeEventModal);
+
+                eventForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    // Hook to save an event to your backend
+                    alert('Event added (demo).');
+                    closeEventModal();
+                });
+
+                window.addEventListener('click', function (e) {
+                    if (e.target === eventModal) closeEventModal();
+                    if (e.target === invoiceModal) invoiceModal.style.display = 'none';
+                });
+            }
+
+            function changeMonth(delta) {
+                currentMonth += delta;
+                if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+                if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+                updateCalendar();
+            }
+
+            // Fetch Google Calendar events for the month (returns simplified event objects)
+            async function fetchGoogleEventsForMonth(year, month) {
+                if (!GOOGLE_API_KEY || !CALENDAR_ID) return [];
+                const start = new Date(Date.UTC(year, month, 1, 0, 0, 0)).toISOString();
+                const end = new Date(Date.UTC(year, month + 1, 0, 23, 59, 59)).toISOString();
+                const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events?timeMin=${start}&timeMax=${end}&singleEvents=true&orderBy=startTime&key=${GOOGLE_API_KEY}`;
+                try {
+                    const res = await fetch(url);
+                    if (!res.ok) return [];
+                    const data = await res.json();
+                    return (data.items || []).map(it => {
+                        const startDate = it.start && (it.start.date || it.start.dateTime);
+                        const d = startDate ? new Date(startDate) : null;
+                        return {
+                            id: it.id,
+                            title: it.summary || 'Event',
+                            date: d,
+                            time: d ? (d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })) : 'All day',
+                            type: 'gcal'
+                        };
+                    }).filter(e => e.date);
+                } catch (err) {
+                    console.error('gcal fetch error', err);
+                    return [];
+                }
+            }
+
+            // Compose merged events (local + google)
+            async function loadEventsForMonth(year, month) {
+                const gcal = await fetchGoogleEventsForMonth(year, month);
+                // local events could be fetched from backend; here we derive from invoices deadlines + sample events
+                const localEvents = invoices.map(inv => ({
+                    id: `inv-${inv.id}`,
+                    title: `Invoice Due (${inv.id}) - ${inv.client}`,
+                    date: new Date(inv.due),
+                    time: 'All day',
+                    type: 'payment',
+                    invoiceId: inv.id
+                }));
+
+                // sample extra events (could come from backend)
+                const sample = [
+                    { id: 'ev-1', title: 'Team Meeting', date: new Date(year, month, 15), time: '10:00 AM', type: 'meeting' }
+                ];
+
+                mergedEvents = [...localEvents, ...gcal, ...sample];
+            }
+
+            // Render calendar after loading events
+            async function updateCalendar() {
+                currentMonthElement.textContent = `${months[currentMonth]} ${currentYear}`;
+                calendarDays.innerHTML = '';
+
+                await loadEventsForMonth(currentYear, currentMonth);
+
+                const firstDay = new Date(currentYear, currentMonth, 1);
+                const startingDay = firstDay.getDay();
+                const lastDay = new Date(currentYear, currentMonth + 1, 0);
+                const totalDays = lastDay.getDate();
+                const prevLastDay = new Date(currentYear, currentMonth, 0);
+                const prevDays = prevLastDay.getDate();
+
+                for (let i = 0; i < startingDay; i++) {
+                    const d = document.createElement('div');
+                    d.className = 'calendar-day other-month';
+                    d.innerHTML = `<div class="day-number">${prevDays - startingDay + i + 1}</div>`;
+                    calendarDays.appendChild(d);
+                }
+
+                const today = new Date();
+                for (let i = 1; i <= totalDays; i++) {
+                    const d = document.createElement('div');
+                    d.className = 'calendar-day';
+                    if (i === today.getDate() && currentMonth === today.getMonth() && currentYear === today.getFullYear()) {
+                        d.classList.add('today');
+                    }
+                    d.innerHTML = `<div class="day-number">${i}</div>`;
+
+                    // events for this day
+                    const dayEvents = mergedEvents.filter(ev =>
+                        ev.date.getDate() === i &&
+                        ev.date.getMonth() === currentMonth &&
+                        ev.date.getFullYear() === currentYear
+                    );
+
+                    dayEvents.forEach(ev => {
+                        const evEl = document.createElement('div');
+                        evEl.className = `event ${ev.type || ''}`;
+                        evEl.innerHTML = `<div class="event-title">${ev.title}</div><div class="event-time">${ev.time}</div>`;
+                        if (ev.type === 'payment' && ev.invoiceId) {
+                            evEl.dataset.invoiceId = ev.invoiceId;
+                        }
+                        d.appendChild(evEl);
+                    });
+
+                    // click to open day/invoice modal
+                    d.addEventListener('click', () => openDayModal(new Date(currentYear, currentMonth, i)));
+
+                    calendarDays.appendChild(d);
+                }
+
+                const totalCells = 42;
+                const remaining = totalCells - (startingDay + totalDays);
+                for (let i = 1; i <= remaining; i++) {
+                    const d = document.createElement('div');
+                    d.className = 'calendar-day other-month';
+                    d.innerHTML = `<div class="day-number">${i}</div>`;
+                    calendarDays.appendChild(d);
+                }
+            }
+
+            // Open modal for a specific date: show events, invoices, and offer downloads
+            function openDayModal(dateObj) {
+                const dateKey = dateObj.toISOString().slice(0, 10);
+                const dayEvents = mergedEvents.filter(ev =>
+                    ev.date.toISOString().slice(0, 10) === dateKey
+                );
+                const dayInvoices = invoices.filter(inv => inv.due === dateKey);
+                const dayProducts = productMovements.filter(pm => pm.date === dateKey);
+
+                let html = `<h3 style="margin-bottom:10px;">${dateObj.toDateString()}</h3>`;
+                html += '<div>';
+                if (dayEvents.length) {
+                    html += '<div class="section-title">Events</div><ul>';
+                    dayEvents.forEach(ev => {
+                        html += `<li style="margin-bottom:6px;"><strong>${ev.title}</strong> — ${ev.time}</li>`;
+                    });
+                    html += '</ul>';
+                } else {
+                    html += '<div class="section-title">Events</div><p>No events.</p>';
+                }
+
+                if (dayInvoices.length) {
+                    html += '<div class="section-title">Invoices</div><ul>';
+                    dayInvoices.forEach(inv => {
+                        html += `<li style="margin-bottom:6px;"><strong>${inv.id}</strong> — ${inv.client} — $${inv.amount.toFixed(2)} — <em>${inv.status}${inv.followedUp ? ' (followed)' : ''}</em> <button data-invoice="${inv.id}" class="small-follow" style="margin-left:8px;">Mark Followed</button></li>`;
+                    });
+                    html += '</ul>';
+                } else {
+                    html += '<div class="section-title">Invoices</div><p>No invoices due.</p>';
+                }
+
+                if (dayProducts.length) {
+                    html += '<div class="section-title">Product Movement</div><ul>';
+                    dayProducts.forEach(pm => {
+                        html += `<li>${pm.sku} - ${pm.name} — ${pm.qty} (${pm.type})</li>`;
+                    });
+                    html += '</ul>';
+                } else {
+                    html += '<div class="section-title">Product Movement</div><p>No product movement records.</p>';
+                }
+
+                html += `</div>
+                    <div style="margin-top:16px; display:flex; gap:8px; justify-content:flex-end;">
+                        <button id="download-invoices" class="btn btn-outline">Download Invoices CSV</button>
+                        <button id="download-products" class="btn btn-outline">Download Product Movement CSV</button>
+                        <button id="close-day-modal" class="btn btn-primary">Close</button>
+                    </div>`;
+
+                invoiceBody.innerHTML = html;
+                invoiceModal.style.display = 'flex';
+
+                // Attach follow buttons
+                invoiceBody.querySelectorAll('.small-follow').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const id = e.target.dataset.invoice;
+                        markInvoiceFollowedUp(id);
+                        // refresh modal content
+                        openDayModal(dateObj);
+                    });
+                });
+
+                document.getElementById('download-invoices').addEventListener('click', () => {
+                    const rows = dayInvoices.map(inv => ({ id: inv.id, client: inv.client, amount: inv.amount, due: inv.due, status: inv.status, notes: inv.notes }));
+                    downloadCSV(`invoices-${dateKey}.csv`, rows);
+                });
+
+                document.getElementById('download-products').addEventListener('click', () => {
+                    const rows = dayProducts.map(pm => ({ sku: pm.sku, name: pm.name, qty: pm.qty, date: pm.date, type: pm.type }));
+                    downloadCSV(`product-movement-${dateKey}.csv`, rows);
+                });
+
+                document.getElementById('close-day-modal').addEventListener('click', () => invoiceModal.style.display = 'none');
+            }
+
+            function markInvoiceFollowedUp(id) {
+                const inv = invoices.find(i => i.id === id);
+                if (!inv) return;
+                inv.followedUp = true;
+                alert(`Follow-up recorded for ${inv.id}`);
+                // TODO: persist to backend
+            }
+
+            function downloadCSV(filename, rows) {
+                if (!rows || !rows.length) {
+                    alert('No records to download for selected date.');
+                    return;
+                }
+                const headers = Object.keys(rows[0]);
+                const csv = [
+                    headers.join(','),
+                    ...rows.map(r => headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(','))
+                ].join('\r\n');
+
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+            }
+
+            function closeEventModal() {
+                eventModal.style.display = 'none';
+                eventForm.reset();
+            }
+
+            initCalendar();
+        });
+    </script>
+</body>
+</html>

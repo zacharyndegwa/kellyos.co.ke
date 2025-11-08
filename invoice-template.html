@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Invoice Template</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: #f5f7fb;
+            color: #2D3436;
+            font-family: 'Inter', sans-serif;
+            padding: 40px;
+        }
+        .template-controls {
+            margin-bottom: 30px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .template-controls label {
+            font-weight: 600;
+        }
+        .invoice-preview {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(108,92,231,0.08);
+            padding: 40px;
+            margin: auto;
+            width: 100%;
+            max-width: 800px;
+            min-height: 900px;
+            position: relative;
+        }
+        .invoice-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+        .invoice-logo {
+            height: 80px;
+            width: 80px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: #f5f7fb;
+        }
+        .invoice-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #6C5CE7;
+        }
+        .company-details {
+            margin-bottom: 30px;
+        }
+        .company-details input {
+            border: none;
+            background: #f5f7fb;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 16px;
+            margin-bottom: 8px;
+            width: 100%;
+        }
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        .invoice-table th, .invoice-table td {
+            border-bottom: 1px solid #e6e9ef;
+            padding: 12px;
+            text-align: left;
+        }
+        .invoice-table th {
+            background: #f5f7fb;
+            font-weight: 600;
+        }
+        .invoice-totals {
+            text-align: right;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        .notes {
+            font-size: 15px;
+            color: #7b8793;
+            margin-bottom: 20px;
+        }
+        .download-btn {
+            background: linear-gradient(135deg, #6C5CE7, #00B894);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 28px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        /* Size options */
+        .size-a4 .invoice-preview {
+            max-width: 800px;
+            min-height: 900px;
+        }
+        .size-letter .invoice-preview {
+            max-width: 650px;
+            min-height: 800px;
+        }
+        @media (max-width: 900px) {
+            .invoice-preview {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="size-a4">
+    <div class="template-controls">
+        <label>
+            Logo:
+            <input type="file" id="logoInput" accept="image/*">
+        </label>
+        <label>
+            Size:
+            <select id="sizeSelect">
+                <option value="a4">A4 (210mm x 297mm)</option>
+                <option value="letter">Letter (8.5in x 11in)</option>
+            </select>
+        </label>
+        <button class="download-btn" onclick="downloadInvoice()">Download PDF</button>
+    </div>
+    <div class="invoice-preview" id="invoicePreview">
+        <div class="invoice-header">
+            <img src="https://placehold.co/80x80?text=Logo" alt="Logo" class="invoice-logo" id="invoiceLogo">
+            <div class="invoice-title" contenteditable="true">INVOICE</div>
+        </div>
+        <div class="company-details">
+            <input type="text" id="companyName" value="Your Company Name" placeholder="Company Name">
+            <input type="text" id="companyAddress" value="123 Main St, City, Country" placeholder="Company Address">
+            <input type="text" id="companyContact" value="info@company.com | +254 700 000 000" placeholder="Contact Info">
+        </div>
+        <div style="margin-bottom: 20px;">
+            <input type="text" id="clientName" value="Client Name" placeholder="Client Name">
+            <input type="text" id="clientAddress" value="Client Address" placeholder="Client Address">
+        </div>
+        <table class="invoice-table">
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Qty</th>
+                    <th>Unit Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody id="invoiceItems">
+                <tr>
+                    <td contenteditable="true">Web Design Package</td>
+                    <td contenteditable="true">1</td>
+                    <td contenteditable="true">1200.00</td>
+                    <td contenteditable="true">1200.00</td>
+                </tr>
+                <tr>
+                    <td contenteditable="true">SEO Optimization</td>
+                    <td contenteditable="true">2</td>
+                    <td contenteditable="true">800.00</td>
+                    <td contenteditable="true">1600.00</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="invoice-totals">
+            Subtotal: <span id="subtotal">2800.00</span><br>
+            Tax (16%): <span id="tax">448.00</span><br>
+            Discount: <span id="discount">0.00</span><br>
+            <strong>Total: <span id="grandTotal">3248.00</span></strong>
+        </div>
+        <div class="notes" contenteditable="true">
+            Thank you for your business!
+        </div>
+    </div>
+    <script>
+        // Logo upload
+        document.getElementById('logoInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    document.getElementById('invoiceLogo').src = evt.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Size select
+        document.getElementById('sizeSelect').addEventListener('change', function(e) {
+            document.body.className = 'size-' + e.target.value;
+        });
+
+        // Editable items and totals
+        function recalculateTotals() {
+            let subtotal = 0;
+            document.querySelectorAll('#invoiceItems tr').forEach(row => {
+                const qty = parseFloat(row.children[1].textContent) || 0;
+                const price = parseFloat(row.children[2].textContent) || 0;
+                const total = qty * price;
+                row.children[3].textContent = total.toFixed(2);
+                subtotal += total;
+            });
+            document.getElementById('subtotal').textContent = subtotal.toFixed(2);
+            const tax = subtotal * 0.16;
+            document.getElementById('tax').textContent = tax.toFixed(2);
+            const discount = parseFloat(document.getElementById('discount').textContent) || 0;
+            document.getElementById('grandTotal').textContent = (subtotal + tax - discount).toFixed(2);
+        }
+        document.querySelectorAll('#invoiceItems tr td').forEach(cell => {
+            cell.addEventListener('input', recalculateTotals);
+        });
+
+        // Allow user to edit discount
+        document.getElementById('discount').addEventListener('input', recalculateTotals);
+
+        // Download as PDF (using browser print)
+        function downloadInvoice() {
+            window.print();
+        }
+    </script>
+</body>
+</html>

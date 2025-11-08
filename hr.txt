@@ -1,0 +1,26 @@
+<div class="main-content">
+    <div class="invoices-content">
+        <div class="section-header">
+            <h1 class="section-title">Team & HR</h1>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Role</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>John Doe</td>
+                    <td>Admin</td>
+                    <td>john@kelly.com</td>
+                    <td>Active</td>
+                </tr>
+                <!-- More team members... -->
+            </tbody>
+        </table>
+    </div>
+</div>

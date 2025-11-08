@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelly Work OS - Calendar</title></title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/common.css">
+    <style>ot {
+        :root {rimary: #6C5CE7;
+            --primary: #6C5CE7;29BFE;
+            --primary-light: #A29BFE;
+            --secondary: #00B894;
+            --accent: #FDCB6E;
+            --danger: #FF7675;
+            --dark: #2D3436;;
+            --light: #F5F6FA;r-gradient(135deg, var(--primary), var(--secondary));
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --shadow: 0 10px 30px rgba(108, 92, 231, 0.2);
+            --sidebar-width: 250px;
+            --header-height: 70px;
+        }   margin: 0;
+            padding: 0;
+        * { box-sizing: border-box;
+            margin: 0;y: 'Inter', sans-serif;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }   background: var(--light);
+            color: var(--dark);
+        body {erflow-x: hidden;
+            background-color: #f5f7fb;
+            color: var(--dark);
+            display: flex;(Monday-style) */
+            min-height: 100vh;
+        }   display: flex;
+            min-height: 100vh;
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: white;
+            border-right: 1px solid #e6e9ef;
+            height: 100vh;
+            position: fixed;column;
+            overflow-y: auto;center;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .logo {eft h1 {
+            padding: 20px;rem;
+            display: flex; 20px;
+            align-items: center;
+            border-bottom: 1px solid #e6e9ef;
+            height: var(--header-height);
+        }   font-size: 1.1rem;
+            opacity: 0.9;
+        .logo-icon {ottom: 40px;
+            font-size: 24px;
+            margin-right: 10px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;nter;
+        }   align-items: center;
+            padding: 40px;
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }   max-width: 450px;
+            box-shadow: var(--shadow);
+        .nav-section {
+            padding: 15px 0;
+            border-bottom: 1px solid #e6e9ef;
+        }   display: flex;
+            margin-bottom: 30px;
+        .nav-section h3 {: 1px solid #eee;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #7b8793;
+            padding: 0 20px;px;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }   color: #666;
+            position: relative;
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;y);
+            color: #5a677d;
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+        }   position: absolute;
+            bottom: -1px;
+        .nav-item:hover, .nav-item.active {
+            background: rgba(108, 92, 231, 0.05);
+            color: var(--primary);
+        }   background: var(--primary);
+        }
+        .nav-item.active:before {
+            content: '';-group {
+            position: absolute;;
+            left: 0;
+            top: 0;
+            height: 100%;{
+            width: 4px;ock;
+            background: var(--primary);
+            border-radius: 0 4px 4px 0;
+        }
+
+        .nav-item i {put {
+            width: 24px;
+            margin-right: 12px;
+            font-size: 18px;d #ddd;
+        }   border-radius: 8px;
+            font-size: 1rem;
+        /* Main Content */l 0.3s;
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;--primary);
+        }   outline: none;
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
+        /* Header */
+        .header {
+            height: var(--header-height);
+            background: white;
+            display: flex;
+            align-items: center;adient);
+            justify-content: space-between;
+            padding: 0 30px;
+            border-bottom: 1px solid #e6e9ef;
+            position: sticky;
+            top: 0;ight: 600;
+            z-index: 100;er;
+        }   transition: all 0.3s;
+            margin-top: 10px;
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: #f5f7fb;Y(-2px);
+            border-radius: 8px;5px rgba(108, 92, 231, 0.3);
+            padding: 8px 15px;
+            width: 300px;
+        }auth-divider {
+            text-align: center;
+        .search-bar i {x 0;
+            color: #7b8793;ive;
+            margin-right: 10px;
+        }
+
+        .search-bar input {e {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+        }   height: 1px;
+            background: #eee;
+        .user-menu { -1;
+            display: flex;
+            align-items: center;
+        }auth-divider span {
+            background: white;
+        .notification-icon {
+            position: relative;
+            margin-right: 20px;
+            color: #5a677d;
+            cursor: pointer;
+        }   gap: 15px;
+            margin-bottom: 20px;
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger);
+            color: white;olid #ddd;
+            font-size: 10px;px;
+            width: 16px;x;
+            height: 16px;center;
+            border-radius: 50%;nter;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-profile {er {
+            display: flex;9f9f9;
+            align-items: center;
+            cursor: pointer;
+        }auth-footer {
+            text-align: center;
+        .user-avatar {: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;rimary);
+            align-items: center;e;
+            justify-content: center;
+            color: white;
+            font-weight: 600;*/
+            margin-right: 10px;
+        }   background: white;
+            border-radius: 20px;
+        .user-info {ow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }   overflow: hidden;
+            display: flex;
+        .user-name {ht: 550px;
+            font-weight: 600;center;
+            font-size: 14px;ter;
+        }   /* Center the onboarding container absolutely */
+            position: fixed;
+        .user-role {;
+            font-size: 12px;
+            color: #7b8793;slate(-50%, -50%);
+        }   z-index: 2000;
+        }
+        /* Calendar Content */
+        .calendar-content {
+            padding: 30px;
+        }   background: var(--gradient);
+            color: white;
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;ter;
+            margin-bottom: 30px;
+        }   overflow: hidden;
+        }
+        .calendar-title {
+            font-size: 24px;{
+            font-weight: 700;
+            color: var(--dark);;
+        }   z-index: 2;
+            position: relative;
+        .calendar-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;.9;
+        }   z-index: 2;
+            position: relative;
+        .view-toggle {t: 1.6;
+            display: flex;
+            background: #f5f7fb;
+            border-radius: 8px;
+            padding: 4px;olute;
+        }   bottom: 0;
+            left: 0;
+        .toggle-option {
+            padding: 8px 15px;
+            border-radius: 6px;ta:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,128L48,117.3C96,107,192,85,288,112C384,139,480,213,576,224C672,235,768,181,864,160C960,139,1056,149,1152,165.3C1248,181,1344,203,1392,213.3L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            cursor: pointer; cover;
+            font-size: 14px;ion: center;
+            font-weight: 500;
+        }
+        .onboarding-right {
+        .toggle-option.active {
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }   flex-direction: column;
+        }
+        .nav-btn {
+            width: 36px;er {
+            height: 36px;enter;
+            border-radius: 8px;;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f7fb;
+            color: #5a677d;imary);
+            cursor: pointer;0px;
+            transition: all 0.3s;
+        }
+        .onboarding-header p {
+        .nav-btn:hover {
+            background: var(--primary);
+            color: white;
+        }progress-bar {
+            display: flex;
+        .current-date {om: 30px;
+            font-weight: 600;space-between;
+            min-width: 150px;e;
+            text-align: center;
+        }
+        .progress-bar:before {
+        .add-event-btn {
+            padding: 10px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;lateY(-50%);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }   width: 30px;
+            height: 30px;
+        .add-event-btn:hover {;
+            background: var(--primary-light);
+        }   border: 2px solid #eee;
+            display: flex;
+        /* Calendar Grid */nter;
+        .calendar-grid {ent: center;
+            display: grid;00;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;relative;
+            margin-bottom: 30px;
+        }
+
+        .calendar-weekdays {e {
+            display: grid;r(--primary);
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;te;
+            margin-bottom: 10px;
+        }
+        .progress-step.completed {
+        .weekday {ound: var(--secondary);
+            text-align: center;-secondary);
+            font-weight: 600;
+            color: #7b8793;
+            padding: 10px;
+            font-size: 14px;
+        }   flex: 1;
+            display: flex;
+        .calendar-day {ion: column;
+            background: white;
+            border-radius: 8px;
+            min-height: 120px;
+            padding: 10px;x;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            position: relative;
+        }
+        .option-cards {
+        .calendar-day:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }   margin-bottom: 30px;
+        }
+        .day-number {
+            font-weight: 600;
+            margin-bottom: 5px;eee;
+            color: var(--dark);;
+        }   padding: 20px;
+            text-align: center;
+        .other-month {inter;
+            opacity: 0.3;ll 0.3s;
+        }
+
+        .today .day-number {
+            width: 30px;: var(--primary-light);
+            height: 30px;anslateY(-3px);
+            background: var(--primary);
+            color: white;
+            display: flex;ted {
+            align-items: center;primary);
+            justify-content: center;, 231, 0.05);
+            border-radius: 50%;
+        }
+        .option-card i {
+        .event {-size: 32px;
+            background: rgba(108, 92, 231, 0.1);
+            border-left: 3px solid var(--primary);
+            border-radius: 4px;
+            padding: 5px;
+            margin-bottom: 5px;
+            font-size: 12px;
+            cursor: pointer;px;
+        }
+
+        .event.meeting {
+            border-left-color: var(--secondary);
+            background: rgba(0, 184, 148, 0.1);
+        }
+
+        .event.reminder {
+            border-left-color: var(--accent);
+            background: rgba(253, 203, 110, 0.1);
+        }   gap: 12px;
+            margin-bottom: 30px;
+        .event-title {
+            font-weight: 500;
+            margin-bottom: 2px;
+        }   display: flex;
+            align-items: center;
+        .event-time {15px;
+            color: #7b8793;id #eee;
+            font-size: 11px;0px;
+        }   cursor: pointer;
+            transition: all 0.3s;
+        /* Event Modal */
+        .modal {
+            display: none; {
+            position: fixed;r(--primary-light);
+            top: 0;
+            left: 0;
+            right: 0;selected {
+            bottom: 0;or: var(--primary);
+            background: rgba(45, 52, 54, 0.7);5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }   margin-right: 15px;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 100%;ter;
+            max-width: 500px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }   margin-bottom: 30px;
+        }
+        .modal-header {
+            display: flex;p {
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {{
+            font-size: 20px;
+            font-weight: 600;x;
+        }   border: 1px solid #ddd;
+            border-radius: 8px;
+        .close-modal { 14px;
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #7b8793;(--primary);
+            cursor: pointer;
+        }   border: none;
+            border-radius: 8px;
+        .form-group {px;
+            margin-bottom: 20px;
+        }   align-items: center;
+            justify-content: center;
+        .form-label {ointer;
+            display: block; 0.3s;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }add-button:hover {
+            background: var(--primary-light);
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e6e9ef;
+            border-radius: 8px;
+            font-size: 14px;x;
+        }   overflow-y: auto;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }   justify-content: space-between;
+            align-items: center;
+        .form-actions {px 15px;
+            display: flex; 1px solid #eee;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;ild {
+        }   border-bottom: none;
+        }
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }   font-size: 16px;
+        }
+        .btn-outline {
+            background: white;
+            border: 1px solid #e6e9ef;
+            color: #5a677d;: space-between;
+        }   margin-top: auto;
+        }
+        .btn-outline:hover {
+            background: #f5f7fb;
+        }   padding: 12px 25px;
+            border-radius: 8px;
+        .btn-primary {t: 600;
+            background: var(--primary);
+            color: white;ll 0.3s;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+        }   color: white;
+        }
+        /* Upcoming Events */
+        .upcoming-events { {
+            background: white;primary-light);
+            border-radius: 12px;Y(-2px);
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }btn-secondary {
+            background: none;
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }   color: var(--primary);
+        }
+        .event-list {
+            list-style: none;
+        }   opacity: 0.5;
+            cursor: not-allowed;
+        .event-item {
+            display: flex;
+            padding: 15px 0;{
+            border-bottom: 1px solid #e6e9ef;
+        }
+
+        .event-item:last-child {
+            border-bottom: none;
+        }
+
+        .event-date {{
+            min-width: 60px;
+            text-align: center;umn;
+            margin-right: 15px;
+        }
+
+        .event-day {age */
+            font-size: 24px;
+            font-weight: 700;;
+            color: var(--primary);
+        }   display: flex;
+            justify-content: space-between;
+        .event-month {s: center;
+            font-size: 12px;x 10px rgba(0,0,0,0.05);
+            color: #7b8793;y;
+            text-transform: uppercase;
+        }   z-index: 1000;
+        }
+        .event-details {
+            flex: 1;
+        }   display: flex;
+            align-items: center;
+        .event-name {: 28px;
+            font-weight: 500;
+            margin-bottom: 5px;radient);
+        }   -webkit-background-clip: text;
+            background-clip: text;
+        .event-info {ansparent;
+            font-size: 14px;
+            color: #7b8793;
+        }logo-icon {
+            margin-right: 10px;
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }ist-style: none;
+            gap: 25px;
+            .sidebar.active {
+                transform: translateX(0);
+            }links li a {
+            color: var(--dark);
+            .main-content {: none;
+                margin-left: 0;
+            }ransition: all 0.3s;
+            position: relative;
+            .calendar-grid {
+                grid-template-columns: repeat(7, 1fr);
+            }links li a:hover {
+        }   color: var(--primary);
+        }
+        @media (max-width: 768px) {
+            .calendar-header {{
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }eft: 0;
+            width: 0;
+            .calendar-controls {
+                width: 100%;--gradient);
+                justify-content: space-between;
+            }
+            
+            .search-bar {over:after {
+                width: 200px;
+            }
+            
+            .user-info {
+                display: none;gradient);
+            }olor: white;
+            padding: 10px 25px;
+            .calendar-grid {0px;
+                gap: 5px;600;
+            }order: none;
+            cursor: pointer;
+            .calendar-day { 0.3s;
+                min-height: 80px;x rgba(108, 92, 231, 0.3);
+                padding: 5px;
+            }
+            -button:hover {
+            .day-number {anslateY(-3px);
+                font-size: 14px;px rgba(108, 92, 231, 0.4);
+            }
+            
+            .event {
+                font-size: 10px;
+                padding: 3px;r;
+            }ackground: url('https://assets-global.website-files.com/5f155306…/62b4d847…_bg-pattern.png') no-repeat center;
+        }   background-size: cover;
+        }
+        @media (max-width: 480px) {
+            .header {
+                padding: 0 15px;
+            }argin-bottom: 20px;
+            background: var(--gradient);
+            .search-bar {round-clip: text;
+                display: none;ext;
+            }olor: transparent;
+            
+            .view-toggle {
+                flex-wrap: wrap;
+            }ont-size: 1.2rem;
+            max-width: 700px;
+            .calendar-weekdays {
+                display: none;;
+            }
+            
+            .calendar-grid {
+                grid-template-columns: repeat(1, 1fr);
+            }ustify-content: center;
+            gap: 20px;
+            .calendar-day {
+                min-height: auto;
+                padding: 15px;
+            }ackground: white;
+            color: var(--primary);
+            .other-month {lid var(--primary);
+                display: none;;
+            }order-radius: 50px;
+        }   font-weight: 600;
+    </style>transition: all 0.3s;
+</head> }
+<body>
+    <!-- Sidebar Navigation --> {
+    <div class="sidebar">ar(--primary-light);
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-brain"></i></div>
+            <div class="logo-text">Kelly</div>
+        </div>tures Section */
+        .features {
+        <div class="nav-section">
+            <h3>Main</h3>00px;
+            <a href="LANDING PAGE.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>-header {
+            <a href="analytic page.html" class="nav-item">
+                <i class="fas fa-chart-pie"></i>
+                <span>Analytics</span>
+            </a>
+        </div>on-header h2 {
+            font-size: 2.5rem;
+        <div class="nav-section">
+            <h3>Work</h3>ar(--gradient);
+            <a href="task.html" class="nav-item">
+                <i class="fas fa-tasks"></i>
+                <span>Tasks</span>
+            </a>
+            <a href="projects.html" class="nav-item">
+                <i class="fas fa-project-diagram"></i>
+                <span>Projects</span>
+            </a>r: #666;
+            <a href="calender.html" class="nav-item active">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Calendar</span>
+            </a>
+        </div>res-grid {
+            display: grid;
+        <div class="nav-section">: repeat(auto-fit, minmax(300px, 1fr));
+            <h3>Finance</h3>
+            <a href="accounts.html" class="nav-item">
+                <i class="fas fa-dollar-sign"></i>
+                <span>Accounts</span>
+            </a>ground: white;
+            <a href="invoice.html" class="nav-item">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>Invoices</span>ba(0,0,0,0.05);
+            </a>sition: all 0.3s;
+            <a href="payments.html" class="nav-item">
+                <i class="fas fa-money-check-alt"></i>
+                <span>Payments</span>
+            </a>sform: translateY(-10px);
+        </div>x-shadow: 0 15px 30px rgba(108, 92, 231, 0.2);
+        }
+        <div class="nav-section">
+            <h3>People</h3>
+            <a href="team.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Team</span>dient);
+            </a>kit-background-clip: text;
+            <a href="hr.html" class="nav-item">
+                <i class="fas fa-address-card"></i>
+                <span>HR</span>
+            </a>
+            <a href="clients.html" class="nav-item">
+                <i class="fas fa-user-friends"></i>
+                <span>Clients</span>
+            </a>r: var(--primary);
+        </div>
+        
+        <div class="nav-section">
+            <h3>Content</h3>
+            <a href="files.html" class="nav-item">
+                <i class="fas fa-file-alt"></i>
+                <span>Files</span>
+            </a>rd-preview {
+            <a href="reports.html" class="nav-item">
+                <i class="fas fa-chart-bar"></i>
+                <span>Reports</span>
+            </a>in: 60px auto;
+        </div>x-width: 1200px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        <div class="nav-section">
+            <h3>Admin</h3>en;
+            <a href="settings.html" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>ent: '';
+        </div>sition: absolute;
+    </div>  top: 0;
+            left: 0;
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="invoices-content">);
+            <div class="section-header">
+                <h1 class="section-title">Calendar</h1>
+            </div>-header {
+            <div style="background:white; border-radius:12px; padding:30px;">
+                <!-- Embedded interactive calendar (replaces iframe) -->
+                <div class="calendar-content">
+                    <div class="calendar-header">
+                        <div style="display:flex;align-items:center;gap:10px;">
+                            <button id="prev-month" class="nav-btn"><i class="fas fa-chevron-left"></i></button>
+                            <div class="current-date" id="current-month">Month Year</div>
+                            <button id="next-month" class="nav-btn"><i class="fas fa-chevron-right"></i></button>
+                        </div>ry);
+                        <div class="calendar-controls">
+                            <div class="view-toggle">
+                                <div class="toggle-option active">Month</div>
+                                <div class="toggle-option">Week</div>
+                            </div>
+                            <button id="add-event" class="add-event-btn"><i class="fas fa-plus"></i> Add Event</button>
+                        </div>px;
+                    </div>
+
+                    <div class="calendar-weekdays">
+                        <div class="weekday">Sun</div>
+                        <div class="weekday">Mon</div>
+                        <div class="weekday">Tue</div>
+                        <div class="weekday">Wed</div>
+                        <div class="weekday">Thu</div>
+                        <div class="weekday">Fri</div>
+                        <div class="weekday">Sat</div>
+                    </div>
+            justify-content: space-between;
+                    <div class="calendar-grid" id="calendar-days" aria-label="Calendar days grid"></div>
+                </div>tom: 15px;
+             </div>-bottom: 10px;
+         </div>der-bottom: 2px solid rgba(0,0,0,0.1);
+     </div>
+     
+     <!-- Add Event Modal -->
+     <div class="modal" id="event-modal">
+         <div class="modal-content">
+             <div class="modal-header">
+                 <h2 class="modal-title">Add New Event</h2>
+                 <button class="close-modal">&times;</button>
+             </div>und: white;
+             <form id="event-form">
+                 <div class="form-group">
+                     <label class="form-label">Event Title</label>
+                     <input type="text" class="form-control" placeholder="Enter event title">
+                 </div> all 0.3s;
+                 <div class="form-group">
+                     <label class="form-label">Date</label>
+                     <input type="date" class="form-control">
+                 </div>translateY(-3px);
+                 <div class="form-group">,0,0,0.1);
+                     <label class="form-label">Time</label>
+                     <input type="time" class="form-control">
+                 </div>
+                 <div class="form-group">
+                     <label class="form-label">Description</label>
+                     <textarea class="form-control" rows="3" placeholder="Enter event description"></textarea>
+                 </div>
+                 <div class="form-actions">
+                     <button type="button" class="btn btn-outline" id="cancel-event">Cancel</button>
+                     <button type="submit" class="btn btn-primary">Save Event</button>
+                 </div>;
+             </form>
+         </div>
+     </div>Testimonials */
+        .testimonials {
+    <!-- Invoice / Payment Modal (for follow-ups) -->
+    <div class="modal" id="invoice-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Invoice Details</h2>
+                <button class="close-modal" data-target="#invoice-modal">&times;</button>
+            </div>als h2 {
+            <div id="invoice-body">
+                <!-- populated by JS -->
+            </div>
+            <div class="form-actions" style="margin-top:20px;">
+                <button class="btn btn-outline" id="close-invoice">Close</button>
+                <button class="btn btn-primary" id="follow-up-btn">Mark Followed Up</button>
+            </div>-radius: 15px;
+        </div>dding: 30px;
+    </div>  max-width: 800px;
+            margin: 0 auto;
+    <script src="assets/common.js"></script>
+    <script>
+        // Google Calendar + invoices + export integration
+        document.addEventListener('DOMContentLoaded', function () {
+            const calendarDays = document.getElementById('calendar-days');
+            const currentMonthElement = document.getElementById('current-month');
+            const prevMonthBtn = document.getElementById('prev-month');
+            const nextMonthBtn = document.getElementById('next-month');
+            const addEventBtn = document.getElementById('add-event');
+            const eventModal = document.getElementById('event-modal');
+            const invoiceModal = document.getElementById('invoice-modal');
+            const invoiceBody = document.getElementById('invoice-body');
+            const closeModalButtons = document.querySelectorAll('.close-modal');
+            const cancelEventBtn = document.getElementById('cancel-event');
+            const eventForm = document.getElementById('event-form');            padding: 80px 40px;
+
+            // Configure these with your Google API key and calendar ID (public calendar works with API key)
+            const GOOGLE_API_KEY = ''; // <-- add your API key here
+            const CALENDAR_ID = '';    // <-- add calendar id e.g. example@gmail.com or group.calendar.google.com
+
+            let currentDate = new Date();
+            let currentMonth = currentDate.getMonth();
+            let currentYear = currentDate.getFullYear();            background: var(--gradient);
+
+            // Local invoices and product movements (replace with fetch to your backend)ext;
+            const invoices = [
+                { id: 'INV-1001', client: 'Acme Co', amount: 1250.00, due: '2025-11-15', status: 'unpaid', notes: '', followedUp: false },
+                { id: 'INV-1002', client: 'Bright Inc', amount: 650.00, due: '2025-11-08', status: 'unpaid', notes: '', followedUp: false }
+            ];        .cta-section p {
+
+            const productMovements = [
+                { sku: 'P-100', name: 'Widget A', qty: 10, date: '2025-11-08', type: 'in' },
+                { sku: 'P-101', name: 'Widget B', qty: 3, date: '2025-11-08', type: 'out' },
+                { sku: 'P-100', name: 'Widget A', qty: 5, date: '2025-11-15', type: 'out' }
+            ];
+
+            // mergedEvents will contain local events + gcal events for the visible month
+            let mergedEvents = [];            background: var(--dark);
+
+            const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];            padding: 60px 40px;
+
+            function initCalendar() {
+                updateCalendar();        .footer-grid {
+
+                prevMonthBtn.addEventListener('click', () => changeMonth(-1));
+                nextMonthBtn.addEventListener('click', () => changeMonth(1));            gap: 40px;
+
+                addEventBtn.addEventListener('click', () => eventModal.style.display = 'flex');
+                closeModalButtons.forEach(b => b.addEventListener('click', () => {
+                    eventModal.style.display = 'none';
+                    invoiceModal.style.display = 'none';mn h3 {
+                }));
+                cancelEventBtn.addEventListener('click', closeEventModal);            margin-bottom: 20px;
+
+                eventForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    // Hook to save an event to your backend
+                    alert('Event added (demo).');
+                    closeEventModal();
+                });
+
+                window.addEventListener('click', function (e) {
+                    if (e.target === eventModal) closeEventModal();
+                    if (e.target === invoiceModal) invoiceModal.style.display = 'none';
+                });er-column ul li a {
+            }            color: #ccc;
+
+            function changeMonth(delta) {
+                currentMonth += delta;
+                if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+                if (currentMonth > 11) { currentMonth = 0; currentYear++; }ver {
+                updateCalendar();olor: white;
+            }            padding-left: 5px;
+
+            // Fetch Google Calendar events for the month (returns simplified event objects)
+            async function fetchGoogleEventsForMonth(year, month) {
+                if (!GOOGLE_API_KEY || !CALENDAR_ID) return [];
+                const start = new Date(Date.UTC(year, month, 1, 0, 0, 0)).toISOString();
+                const end = new Date(Date.UTC(year, month + 1, 0, 23, 59, 59)).toISOString();
+                const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events?timeMin=${start}&timeMax=${end}&singleEvents=true&orderBy=startTime&key=${GOOGLE_API_KEY}`;op: 20px;
+                try {5,0.1);
+                    const res = await fetch(url);
+                    if (!res.ok) return [];
+                    const data = await res.json();
+                    return (data.items || []).map(it => {
+                        const startDate = it.start && (it.start.date || it.start.dateTime);
+                        const d = startDate ? new Date(startDate) : null;
+                        return {;
+                            id: it.id,
+                            title: it.summary || 'Event',
+                            date: d,
+                            time: d ? (d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })) : 'All day',
+                            type: 'gcal': center;
+                        };
+                    }).filter(e => e.date);
+                } catch (err) {
+                    console.error('gcal fetch error', err);rem;
+                    return [];
+                }
+            }            .nav-links {
+
+            // Compose merged events (local + google)
+            async function loadEventsForMonth(year, month) {
+                const gcal = await fetchGoogleEventsForMonth(year, month);
+                // local events could be fetched from backend; here we derive from invoices deadlines + sample events
+                const localEvents = invoices.map(inv => ({
+                    id: `inv-${inv.id}`,
+                    title: `Invoice Due (${inv.id}) - ${inv.client}`,
+                    date: new Date(inv.due),
+                    time: 'All day',
+                    type: 'payment',
+                    invoiceId: inv.idcards {
+                }));                grid-template-columns: 1fr;
+
+                // sample extra events (could come from backend)
+                const sample = [
+                    { id: 'ev-1', title: 'Team Meeting', date: new Date(year, month, 15), time: '10:00 AM', type: 'meeting' }ex-direction: column;
+                ];                max-width: 100%;
+
+                mergedEvents = [...localEvents, ...gcal, ...sample];   top: 50%;
+            }                left: 50%;
+
+            // Render calendar after loading events
+            async function updateCalendar() {
+                currentMonthElement.textContent = `${months[currentMonth]} ${currentYear}`;
+                calendarDays.innerHTML = '';                padding: 30px 20px;
+
+                await loadEventsForMonth(currentYear, currentMonth);        }
+
+                const firstDay = new Date(currentYear, currentMonth, 1);
+                const startingDay = firstDay.getDay();
+                const lastDay = new Date(currentYear, currentMonth + 1, 0);
+                const totalDays = lastDay.getDate();
+                const prevLastDay = new Date(currentYear, currentMonth, 0);
+                const prevDays = prevLastDay.getDate();            <h1>Welcome to Kelly</h1>
+es project management, CRM, and AI automation.</p>
+                for (let i = 0; i < startingDay; i++) {a(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);">
+                    const d = document.createElement('div');ect management time by 40%"</h3>
+                    d.className = 'calendar-day other-month';
+                    d.innerHTML = `<div class="day-number">${prevDays - startingDay + i + 1}</div>`;
+                    calendarDays.appendChild(d);
+                }        <div class="auth-right">
+
+                const today = new Date();
+                for (let i = 1; i <= totalDays; i++) {itchTab('login')">Log In</div>
+                    const d = document.createElement('div');="switchTab('signup')">Sign Up</div>
+                    d.className = 'calendar-day';
+                    if (i === today.getDate() && currentMonth === today.getMonth() && currentYear === today.getFullYear()) {
+                        d.classList.add('today');Login Form -->
+                    }
+                    d.innerHTML = `<div class="day-number">${i}</div>`;                    <div class="form-group">
+l>
+                    // events for this daymail.com">
+                    const dayEvents = mergedEvents.filter(ev =>
+                        ev.date.getDate() === i &&
+                        ev.date.getMonth() === currentMonth &&
+                        ev.date.getFullYear() === currentYear  <input type="password" placeholder="••••••••">
+                    </div>
+                    <button class="auth-submit" onclick="handleLogin()">Log In</button>
+                    <div class="auth-divider"><span>or</span></div>
+                    <div class="social-login">
+                        <div class="social-btn" onclick="signInWithGoogle()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M22.56 12.25C22.56 11.47 22.49 10.72 22.36 10H12V14.26H17.92C17.66 15.63 16.88 16.79 15.71 17.57V20.34H19.28C21.36 18.42 22.56 15.6 22.56 12.25Z" fill="#4285F4"/>
+                                <path d="M12 23C14.97 23 17.46 22.02 19.28 20.34L15.71 17.57C14.73 18.23 13.48 18.63 12 18.63C9.14 18.63 6.72 16.7 5.84 14.1H2.18V16.94C4 20.53 7.7 23 12 23Z" fill="#34A853"/>
+                                <path d="M5.84 14.1C5.62 13.43 5.5 12.72 5.5 12C5.5 11.28 5.62 10.57 5.84 9.9V7.06H2.18C1.43 8.55 1 10.22 1 12C1 13.78 1.43 15.45 2.18 16.94L5.84 14.1Z" fill="#FBBC05"/>
+                                <path d="M12 5.38C13.62 5.38 15.06 5.94 16.21 7.02L19.36 3.87C17.45 2.09 14.97 1 12 1C7.7 1 4 3.47 2.18 7.06L5.84 9.9C6.72 7.3 9.14 5.38 12 5.38Z" fill="#EA4335"/>
+                            </svg>
+                            Sign in with Google
+                        </div>
+                        <div class="social-btn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M18 2H15C13.6739 2 12.4021 2.52678 11.4645 3.46447C10.5268 4.40215 10 5.67392 10 7V10H7V14H10V22H14V14H17L18 10H14V7C14 6.73478 14.1054 6.48043 14.2929 6.29289C14.4804 6.10536 14.7348 6 15 6H18V2Z" fill="#1877F2"/>
+                            </svg>
+                            Facebook
+                        </div>
+                    </div>
+                    <div class="auth-footer">
+                        <a href="#">Forgot password?</a>
+                    </div>
+                </div>
+
+                <!-- Signup Form -->
+                <div class="auth-form" id="signupForm" style="display: none;">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="John Doe" id="signupName">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="your@email.com" id="signupEmail">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="••••••••" id="signupPassword">
+                    </div>
+                    <div class="form-group">
+                        <label>Company Name</label>
+                        <input type="text" placeholder="Acme Inc." id="signupCompany">
+                    </div>
+                    <button class="auth-submit" onclick="handleSignup()">Create Account</button>
+                    <div class="auth-divider"><span>or</span></div>
+                    <div class="social-login">
+                        <div class="social-btn" onclick="signUpWithGoogle()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="#4285F4" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M22.56 12.25C22.56 11.47 22.49 10.72 22.36 10H12V14.26H17.92C17.66 15.63 16.88 16.79 15.71 17.57V20.34H19.28C21.36 18.42 22.56 15.6 22.56 12.25Z" fill="#4285F4"/>
+                                <path d="M12 23C14.97 23 17.46 22.02 19.28 20.34L15.71 17.57C14.73 18.23 13.48 18.63 12 18.63C9.14 18.63 6.72 16.7 5.84 14.1H2.18V16.94C4 20.53 7.7 23 12 23Z" fill="#34A853"/>
+                                <path d="M5.84 14.1C5.62 13.43 5.5 12.72 5.5 12C5.5 11.28 5.62 10.57 5.84 9.9V7.06H2.18C1.43 8.55 1 10.22 1 12C1 13.78 1.43 15.45 2.18 16.94L5.84 14.1Z" fill="#FBBC05"/>
+                                <path d="M12 5.38C13.62 5.38 15.06 5.94 16.21 7.02L19.36 3.87C17.45 2.09 14.97 1 12 1C7.7 1 4 3.47 2.18 7.06L5.84 9.9C6.72 7.3 9.14 5.38 12 5.38Z" fill="#EA4335"/>
+                            </svg>
+                            Sign up with Google
+                        </div>
+                        <div class="social-btn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M18 2H15C13.6739 2 12.4021 2.52678 11.4645 3.46447C10.5268 4.40215 10 5.67392 10 7V10H7V14H10V22H14V14H17L18 10H14V7C14 6.73478 14.1054 6.48043 14.2929 6.29289C14.4804 6.10536 14.7348 6 15 6H18V2Z" fill="#1877F2"/>
+                            </svg>
+                            Facebook
+                        </div>
+                    </div>
+                    <div class="auth-footer">
+                        Already have an account? <a href="#" onclick="switchTab('login')">Log in</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Onboarding Container (Hidden by default) -->
+    <div class="onboarding-container" id="onboardingContainer" style="display: none; justify-content: center; align-items: center;">
+        <div class="onboarding-left">
+            <h2>Welcome to Kelly Work OS</h2>
+            <p>Let's set up your workspace. This will only take a few minutes.</p>
+            <div class="onboarding-graphic"></div>
+        </div>
+        
+        <div class="onboarding-right">
+            <div class="onboarding-header">
+                <h1>Set Up Your Workspace</h1>
+                <p>Follow these steps to get started</p>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-step completed">1</div>
+                <div class="progress-step active">2</div>
+                <div class="progress-step">3</div>
+            </div>
+            
+            <!-- Step 1: Role Selection -->
+            <div class="step active" id="step1">
+                <h2 class="step-title">What's your role?</h2>
+                <p class="step-subtitle" style="text-align: center; margin-bottom: 30px; color: #666;">
+                    Select the option that best describes your position
+                </p>
+                
+                <div class="option-cards">
+                    <div class="option-card" onclick="selectOption(this, 'role', 'admin')">
+                        <i class="fas fa-user-cog"></i>
+                        <h3>Administrator</h3>
+                        <p>I manage the workspace and user permissions</p>
+                    </div>
+                    <div class="option-card" onclick="selectOption(this, 'role', 'owner')">
+                        <i class="fas fa-crown"></i>
+                        <h3>Business Owner</h3>
+                        <p>I own the company and need full access</p>
+                    </div>
+                </div>
+                
+                <div class="navigation-buttons">
+                    <button class="btn btn-secondary" onclick="skipOnboarding()">
+                        Skip for now
+                    </button>
+                    <button class="btn btn-primary" onclick="nextStep(1)" disabled id="step1-next">
+                        Continue
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 2: Company Size -->
+            <div class="step" id="step2">
+                <h2 class="step-title">How many employees are in your company?</h2>
+                <p class="step-subtitle" style="text-align: center; margin-bottom: 30px; color: #666;">
+                    This helps us customize your experience
+                </p>
+                
+                <div class="size-options">
+                    <div class="size-option" onclick="selectSize(this, '1-10')">
+                        <input type="radio" name="companySize" id="size1">
+                        <label for="size1">1-10 employees</label>
+                    </div>
+                    <div class="size-option" onclick="selectSize(this, '11-50')">
+                        <input type="radio" name="companySize" id="size2">
+                        <label for="size2">11-50 employees</label>
+                    </div>
+                    <div class="size-option" onclick="selectSize(this, '51-200')">
+                        <input type="radio" name="companySize" id="size3">
+                        <label for="size3">51-200 employees</label>
+                    </div>
+                    <div class="size-option" onclick="selectSize(this, '201-500')">
+                        <input type="radio" name="companySize" id="size4">
+                        <label for="size4">201-500 employees</label>
+                    </div>
+                    <div class="size-option" onclick="selectSize(this, '500+')">
+                        <input type="radio" name="companySize" id="size5">
+                        <label for="size5">500+ employees</label>
+                    </div>
+                </div>
+                
+                <div class="navigation-buttons">
+                    <button class="btn btn-secondary" onclick="prevStep(2)">
+                        Back
+                    </button>
+                    <button class="btn btn-primary" onclick="nextStep(2)" disabled id="step2-next">
+                        Continue
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 3: Invite Team Members -->
+            <div class="step" id="step3">
+                <h2 class="step-title">Invite your team members</h2>
+                <p class="step-subtitle" style="text-align: center; margin-bottom: 30px; color: #666;">
+                    Add your team members to collaborate with you
+                </p>
+                
+                <div class="invite-section">
+                    <div class="invite-input-group">
+                        <input type="email" class="invite-input" placeholder="Enter email address" id="emailInput">
+                        <button class="add-button" onclick="addEmail()">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="invited-list" id="invitedList">
+                        <!-- Invited emails will appear here -->
+                        <div class="invited-item">
+                            <span>No team members added yet</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="navigation-buttons">
+                    <button class="btn btn-secondary" onclick="prevStep(3)">
+                        Back
+                    </button>
+                    <button class="btn btn-primary" onclick="completeOnboarding()">
+                        Complete Setup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Landing Page (Visible by default) -->
+    <div id="landingPage">
+        <header class="landing-header">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-brain"></i></div>
+                <div class="logo-text">Kelly</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#solutions">Solutions</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#resources">Resources</a></li>
+            </ul>
+            <div>
+                <button class="secondary-button" onclick="showAuth('login')">Log In</button>
+                <button class="cta-button" onclick="showAuth('signup')">Get Started</button>
+            </div>
+        </header>
+
+        <section class="hero">
+            <h1>Work Smarter with Kelly</h1>
+            <p>The all-in-one work platform that combines project management, CRM, and AI automation. Experience a new level of productivity and collaboration.</p>
+            <div class="hero-buttons">
+                <button class="cta-button" onclick="showAuth('signup')">Try Kelly Free</button>
+                <button class="secondary-button">See Demo</button>
+            </div>
+        </section>
+
+        <section class="features" id="features">
+            <div class="section-header">
+                <h2>Why Teams Love Kelly</h2>
+                <p>We've built everything you need to manage projects, clients, and workflows in one place.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Automation</h3>
+                    <p>Kelly predicts delays, auto-assigns tasks, and writes summaries so you don't have to.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Built-in Chat</h3>
+                    <p>No more switching between Slack and Monday. Talk, meet, and manage in one place.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>CRM + Projects</h3>
+                    <p>Track leads, invoices, and tasks in the same view. Perfect for agencies.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Lightning Fast</h3>
+                    <p>Optimized for 10,000+ tasks without lag. Works offline and syncs automatically.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>White-Label</h3>
+                    <p>Rebrand Kelly as your own SaaS. Perfect for agencies selling to clients.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Flat Pricing</h3>
+                    <p>No per-user fees. Pay one price for your whole team.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="dashboard-preview">
+            <div class="dashboard-header">
+                <h2>Your All-in-One Workspace</h2>
+                <button class="cta-button">Try Interactive Demo</button>
+            </div>
+            <div class="board">
+                <div class="column">
+                    <div class="column-header">
+                        <h3 class="column-title">To Do</h3>
+                        <span>3</span>
+                    </div>
+                    <div class="task">
+                        <h4>Design Homepage Mockup</h4>
+                        <div class="task-meta">
+                            <span>Due Tomorrow</span>
+                            <span>@Sarah</span>
+                        </div>
+                    </div>
+                    <div class="task">
+                        <h4>Client Onboarding Call</h4>
+                        <div class="task-meta">
+                            <span>Today 2PM</span>
+                            <span>@Alex</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="column">
+                    <div class="column-header">
+                        <h3 class="column-title">In Progress</h3>
+                        <span>2</span>
+                    </div>
+                    <div class="task">
+                        <h4>Develop API Integration</h4>
+                        <div class="task-meta">
+                            <span>Due Friday</span>
+                            <span>@Dev Team</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="column">
+                    <div class="column-header">
+                        <h3 class="column-title">Done</h3>
+                        <span>5</span>
+                    </div>
+                    <div class="task">
+                        <h4>Project Kickoff Meeting</h4>
+                        <div class="task-meta">
+                            <span>Completed</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="column">
+                    <div class="column-header">
+                        <h3 class="column-title">Sales Pipeline</h3>
+                        <span>4</span>
+                    </div>
+                    <div class="task">
+                        <h4>Acme Corp Proposal</h4>
+                        <div class="task-meta">
+                            <span>$15,000</span>
+                            <span>90% Chance</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="testimonials">
+            <h2>Trusted by Teams Worldwide</h2>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Kelly cut our project management time by 40% and eliminated the need for 3 different tools. The AI automation is game-changing."</p>
+                <p class="testimonial-author">— Sarah K., Marketing Director</p>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2>Ready to Transform Your Work?</h2>
+            <p>Join thousands of teams who have made the switch from Monday.com to Kelly.</p>
+            <div class="hero-buttons">
+                <button class="cta-button" onclick="showAuth('signup')">Get Started Free</button>
+                <button class="secondary-button">Book a Demo</button>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Product</h3>
+                    <ul>
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Integrations</a></li>
+                        <li><a href="#">Updates</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Solutions</h3>
+                    <ul>
+                        <li><a href="#">Marketing Teams</a></li>
+                        <li><a href="#">Agencies</a></li>
+                        <li><a href="#">Startups</a></li>
+                        <li><a href="#">Enterprise</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                        <li><a href="#">Community</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2023 Kelly Work OS. All rights reserved.
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Store user selections
+        const userSelections = {
+            role: null,
+            companySize: null,
+            teamMembers: []
+        };
+        
+        // DOM elements
+        const step1Next = document.getElementById('step1-next');
+        const step2Next = document.getElementById('step2-next');
+        const emailInput = document.getElementById('emailInput');
+        const invitedList = document.getElementById('invitedList');
+        
+        // Toggle between login/signup forms
+        function switchTab(tab) {
+            if (tab === 'login') {
+                document.getElementById('loginForm').style.display = 'block';
+                document.getElementById('signupForm').style.display = 'none';
+                document.querySelectorAll('.auth-tab')[0].classList.add('active');
+                document.querySelectorAll('.auth-tab')[1].classList.remove('active');
+            } else {
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('signupForm').style.display = 'block';
+                document.querySelectorAll('.auth-tab')[0].classList.remove('active');
+                document.querySelectorAll('.auth-tab')[1].classList.add('active');
+            }
+        }
+
+        // Show auth container and hide landing page
+        function showAuth(tab) {
+            document.getElementById('authContainer').style.display = 'flex';
+            document.getElementById('landingPage').style.display = 'none';
+            document.getElementById('onboardingContainer').style.display = 'none';
+            switchTab(tab);
+        }
+
+        // Show onboarding container
+        function showOnboarding() {
+            document.getElementById('authContainer').style.display = 'none';
+            document.getElementById('landingPage').style.display = 'none';
+            document.getElementById('onboardingContainer').style.display = 'flex';
+        }
+
+        // Hide auth container and show landing page
+        function hideAuth() {
+            document.getElementById('authContainer').style.display = 'none';
+            document.getElementById('landingPage').style.display = 'block';
+            document.getElementById('onboardingContainer').style.display = 'none';
+        }
+
+        // Handle login
+        function handleLogin() {
+            // In a real app, this would validate credentials
+            alert('Login successful! Redirecting to dashboard...');
+            // Redirect to dashboard in a real app
+        }
+
+        // Handle signup
+        function handleSignup() {
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const company = document.getElementById('signupCompany').value;
+            
+            // Basic validation
+            if (!name || !email || !password || !company) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // In a real app, this would create an account
+            console.log('Creating account:', { name, email, company });
+            
+            // Show onboarding after signup
+            showOnboarding();
+        }
+
+        // Google sign in
+        function signInWithGoogle() {
+            // Use Google OAuth for authentication
+            window.location.href = "https://accounts.google.com/o/oauth2/v2/auth?client_id=YOUR_CLIENT_ID&redirect_uri=YOUR_REDIRECT_URI&response_type=token&scope=email%20profile";
+        }
+
+        // Google sign up
+        function signUpWithGoogle() {
+            alert('Google Sign Up would be implemented here');
+            // In a real app, this would integrate with Google OAuth
+            // For demo purposes, we'll just redirect to onboarding
+            showOnboarding();
+        }
+
+        // Function to select an option
+        function selectOption(element, type, value) {
+            // Remove selected class from all options
+            const allOptions = element.parentElement.querySelectorAll('.option-card');
+            allOptions.forEach(opt => opt.classList.remove('selected'));
+            
+            // Add selected class to clicked option
+            element.classList.add('selected');
+            
+            // Store selection
+            userSelections[type] = value;
+            
+            // Enable next button
+            if (type === 'role') {
+                step1Next.disabled = false;
+            }
+        }
+        
+        // Function to select company size
+        function selectSize(element, size) {
+            // Remove selected class from all options
+            const allOptions = element.parentElement.querySelectorAll('.size-option');
+            allOptions.forEach(opt => opt.classList.remove('selected'));
+            
+            // Add selected class to clicked option
+            element.classList.add('selected');
+            
+            // Check the radio button
+            const radio = element.querySelector('input');
+            radio.checked = true;
+            
+            // Store selection
+            userSelections.companySize = size;
+            
+            // Enable next button
+            step2Next.disabled = false;
+        }
+        
+        // Function to add email to invitation list
+        function addEmail() {
+            const email = emailInput.value.trim();
+            
+            // Validate email
+            if (!isValidEmail(email)) {
+                alert('Please enter a valid email address');
+                return;
+            }
+            
+            // Check if email already exists
+            if (userSelections.teamMembers.includes(email)) {
+                alert('This email has already been added');
+                return;
+            }
+            
+            // Add to selections
+            userSelections.teamMembers.push(email);
+            
+            // Update UI
+            updateInvitedList();
+            
+            // Clear input
+            emailInput.value = '';
+        }
+        
+        // Function to validate email
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        // Function to update the invited list UI
+        function updateInvitedList() {
+            if (userSelections.teamMembers.length === 0) {
+                invitedList.innerHTML = '<div class="invited-item"><span>No team members added yet</span></div>';
+                return;
+            }
+            
+            invitedList.innerHTML = '';
+            userSelections.teamMembers.forEach(email => {
+                const item = document.createElement('div');
+                item.className = 'invited-item';
+                item.innerHTML = `
+                    <span>${email}</span>
+                    <button class="remove-button" onclick="removeEmail('${email}')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                invitedList.appendChild(item);
+            });
+        }
+        
+        // Function to remove email from list
+        function removeEmail(email) {
+            userSelections.teamMembers = userSelections.teamMembers.filter(e => e !== email);
+            updateInvitedList();
+        }
+        
+        // Function to navigate to next step
+        function nextStep(currentStep) {
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            document.getElementById(`step${currentStep + 1}`).classList.add('active');
+            
+            // Update progress bar
+            const progressSteps = document.querySelectorAll('.progress-step');
+            progressSteps[currentStep - 1].classList.remove('active');
+            progressSteps[currentStep - 1].classList.add('completed');
+            progressSteps[currentStep].classList.add('active');
+        }
+        
+        // Function to navigate to previous step
+        function prevStep(currentStep) {
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            document.getElementById(`step${currentStep - 1}`).classList.add('active');
+            
+            // Update progress bar
+            const progressSteps = document.querySelectorAll('.progress-step');
+            progressSteps[currentStep - 1].classList.remove('active');
+            progressSteps[currentStep - 2].classList.add('active');
+        }
+        
+        // Function to skip onboarding
+        function skipOnboarding() {
+            alert('Onboarding skipped. Redirecting to dashboard...');
+            // In a real app, redirect to dashboard
+        }
+        
+        // Function to complete onboarding
+        function completeOnboarding() {
+            // In a real app, you would send this data to your backend
+            console.log('User selections:', userSelections);
+
+            // Show success message
+            alert('Setup complete! Your workspace is ready.');
+
+            // Redirect to main dashboard (LANDING PAGE.html)
+            window.location.href = "LANDING PAGE.html";
+        }
+        
+        // Allow adding email with Enter key
+        emailInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addEmail();
+                e.preventDefault();
+            }
+        });
+
+        // Make tasks draggable
+        const tasks = document.querySelectorAll('.task');
+        tasks.forEach(task => {
+            task.setAttribute('draggable', 'true');
+            task.addEventListener('dragstart', () => {
+                task.classList.add('dragging');
+            });
+            task.addEventListener('dragend', () => {
+                task.classList.remove('dragging');
+            });
+        });
+
+        const columns = document.querySelectorAll('.column');
+        columns.forEach(column => {
+            column.addEventListener('dragover', e => {
+                e.preventDefault();
+                const draggingTask = document.querySelector('.dragging');
+                column.appendChild(draggingTask);
+            });
+        });
+    </script>
+</body>
+</html>

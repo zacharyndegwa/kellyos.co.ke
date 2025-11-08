@@ -1,0 +1,26 @@
+<div class="main-content">
+    <div class="invoices-content">
+        <div class="section-header">
+            <h1 class="section-title">Clients</h1>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Contact</th>
+                    <th>Invoices</th>
+                    <th>Payments</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Acme Corp</td>
+                    <td>acme@corp.com</td>
+                    <td>5</td>
+                    <td>$12,500</td>
+                </tr>
+                <!-- More clients... -->
+            </tbody>
+        </table>
+    </div>
+</div>

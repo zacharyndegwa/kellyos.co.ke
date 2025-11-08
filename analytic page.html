@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelly Work OS - Analytics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/common.css">
+    <style>
+        :root {
+            --primary: #6C5CE7;
+            --primary-light: #A29BFE;
+            --secondary: #00B894;
+            --accent: #FDCB6E;
+            --danger: #FF7675;
+            --dark: #2D3436;
+            --light: #F5F6FA;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --shadow: 0 10px 30px rgba(108, 92, 231, 0.2);
+            --sidebar-width: 250px;
+            --header-height: 70px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: white;
+            border-right: 1px solid #e6e9ef;
+            height: 100vh;
+            position: fixed;
+            overflow-y: auto;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .logo {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #e6e9ef;
+            height: var(--header-height);
+        }
+
+        .logo-icon {
+            font-size: 24px;
+            margin-right: 10px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-section {
+            padding: 15px 0;
+            border-bottom: 1px solid #e6e9ef;
+        }
+
+        .nav-section h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #7b8793;
+            padding: 0 20px;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: #5a677d;
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(108, 92, 231, 0.05);
+            color: var(--primary);
+        }
+
+        .nav-item.active:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--primary);
+            border-radius: 0 4px 4px 0;
+        }
+
+        .nav-item i {
+            width: 24px;
+            margin-right: 12px;
+            font-size: 18px;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            height: var(--header-height);
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            border-bottom: 1px solid #e6e9ef;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: #f5f7fb;
+            border-radius: 8px;
+            padding: 8px 15px;
+            width: 300px;
+        }
+
+        .search-bar i {
+            color: #7b8793;
+            margin-right: 10px;
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+        }
+
+        .notification-icon {
+            position: relative;
+            margin-right: 20px;
+            color: #5a677d;
+            cursor: pointer;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger);
+            color: white;
+            font-size: 10px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-role {
+            font-size: 12px;
+            color: #7b8793;
+        }
+
+        /* Analytics Content */
+        .analytics-content {
+            padding: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .time-filter {
+            display: flex;
+            align-items: center;
+            background: #f5f7fb;
+            border-radius: 8px;
+            padding: 8px;
+        }
+
+        .filter-option {
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            margin: 0 2px;
+        }
+
+        .filter-option.active {
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-title {
+            font-size: 14px;
+            color: #7b8793;
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .icon-users {
+            background: var(--primary);
+        }
+
+        .icon-sessions {
+            background: var(--secondary);
+        }
+
+        .icon-bounce {
+            background: #74b9ff;
+        }
+
+        .icon-duration {
+            background: var(--accent);
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-change {
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .change-positive {
+            color: var(--secondary);
+        }
+
+        .change-negative {
+            color: var(--danger);
+        }
+
+        /* Charts Section */
+        .charts-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .chart-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .chart-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chart-action {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f7fb;
+            color: #5a677d;
+            cursor: pointer;
+        }
+
+        .chart-placeholder {
+            height: 300px;
+            background: #f5f7fb;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7b8793;
+        }
+
+        /* Compact chart canvas sizing */
+        .chart-card canvas,
+        #monthlyTrendsChart,
+        #yearlyKPIsChart {
+            width: 100% !important;
+            height: 220px !important;
+            display: block;
+        }
+
+        /* Smaller footprint for compact displays */
+        .chart-card { padding: 14px; }
+        .chart-title { font-size: 15px; }
+        .stat-value { font-size: 20px; }
+
+
+        /* Traffic Sources */
+        .traffic-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .traffic-list {
+            list-style: none;
+        }
+
+        .traffic-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e6e9ef;
+        }
+
+        .traffic-item:last-child {
+            border-bottom: none;
+        }
+
+        .traffic-source {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        .traffic-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            background: #f5f7fb;
+            color: var(--primary);
+        }
+
+        .traffic-name {
+            font-weight: 500;
+        }
+
+        .traffic-stats {
+            display: flex;
+            align-items: center;
+            width: 40%;
+            justify-content: space-between;
+        }
+
+        .traffic-value {
+            font-weight: 600;
+            width: 60px;
+            text-align: right;
+        }
+
+        .traffic-bar {
+            height: 8px;
+            border-radius: 4px;
+            background: #f5f7fb;
+            flex: 1;
+            margin: 0 15px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        .bar-organic {
+            background: var(--primary);
+            width: 45%;
+        }
+
+        .bar-direct {
+            background: var(--secondary);
+            width: 30%;
+        }
+
+        .bar-social {
+            background: #74b9ff;
+            width: 15%;
+        }
+
+        .bar-referral {
+            background: var(--accent);
+            width: 10%;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Reduce sizes on smaller phones */
+            .chart-card canvas,
+            #monthlyTrendsChart,
+            #yearlyKPIsChart { height: 160px !important; }
+
+            .header { padding: 0 12px; }
+            .logo { padding: 12px; }
+            .logo-text { font-size: 18px; }
+            .stats-grid { gap: 12px; }
+            .stat-card { padding: 12px; }
+            .section-title { font-size: 20px; }
+            .search-bar { width: 140px; }
+        }
+
+        /* Backdrop for overlay sidebar */
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.35);
+            z-index: 900;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .backdrop.active { display: block; opacity: 1; }
+
+        /* Prevent page scroll when sidebar is open */
+        .no-scroll { overflow: hidden; height: 100%; }
+
+        /* Make traffic items stack on small screens */
+        @media (max-width: 600px) {
+            .traffic-item { flex-direction: column; align-items: flex-start; }
+            .traffic-stats { width: 100%; margin-top: 8px; justify-content: flex-end; }
+            .traffic-value { width: auto; }
+        }
+
+        /* Mobile menu button */
+        .menu-btn {
+            display: none;
+            width: 44px;
+            height: 44px;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            cursor: pointer;
+            color: #5a677d;
+        }
+
+        @media (max-width: 1024px) {
+            .menu-btn { display: flex; }
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-bar {
+                width: 200px;
+            }
+            
+            .user-info {
+                display: none;
+            }
+            
+            .traffic-stats {
+                flex-direction: column;
+                align-items: flex-end;
+            }
+            
+            .traffic-bar {
+                width: 100px;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-brain"></i></div>
+            <div class="logo-text">Kelly</div>
+        </div>
+        
+        <div class="nav-section">
+            <h3>Main</h3>
+            <a href="LANDING PAGE.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="analytic page.html" class="nav-item active">
+                <i class="fas fa-chart-pie"></i>
+                <span>Analytics</span>
+            </a>
+        </div>
+        
+        <div class="nav-section">
+            <h3>Work</h3>
+            <a href="task.html" class="nav-item">
+                <i class="fas fa-tasks"></i>
+                <span>Tasks</span>
+            </a>
+            <a href="projects.html" class="nav-item">
+                <i class="fas fa-project-diagram"></i>
+                <span>Projects</span>
+            </a>
+            <a href="calender.html" class="nav-item">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Calendar</span>
+            </a>
+        </div>
+        
+        <div class="nav-section">
+            <h3>Finance</h3>
+            <a href="accounts.html" class="nav-item">
+                <i class="fas fa-dollar-sign"></i>
+                <span>Accounts</span>
+            </a>
+            <a href="invoices.html" class="nav-item">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>Invoices</span>
+            </a>
+            <a href="payments.html" class="nav-item">
+                <i class="fas fa-money-check-alt"></i>
+                <span>Payments</span>
+            </a>
+        </div>
+        
+        <div class="nav-section">
+            <h3>People</h3>
+            <a href="team.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Team</span>
+            </a>
+            <a href="hr.html" class="nav-item">
+                <i class="fas fa-address-card"></i>
+                <span>HR</span>
+            </a>
+            <a href="clients.html" class="nav-item">
+                <i class="fas fa-user-friends"></i>
+                <span>Clients</span>
+            </a>
+        </div>
+        
+        <div class="nav-section">
+            <h3>Content</h3>
+            <a href="files.html" class="nav-item">
+                <i class="fas fa-file-alt"></i>
+                <span>Files</span>
+            </a>
+            <a href="reports.html" class="nav-item">
+                <i class="fas fa-chart-bar"></i>
+                <span>Reports</span>
+            </a>
+        </div>
+        
+        <div class="nav-section">
+            <h3>Admin</h3>
+            <a href="settings.html" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <div class="header">
+            <div class="menu-btn" title="Toggle menu"><i class="fas fa-bars"></i></div>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search...">
+            </div>
+            
+            <div class="user-menu">
+                <div class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <div class="notification-badge">3</div>
+                </div>
+                
+                <div class="user-profile">
+                    <div class="user-avatar">JD</div>
+                    <div class="user-info">
+                        <div class="user-name">John Doe</div>
+                        <div class="user-role">Owner</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Analytics Content -->
+        <div class="analytics-content">
+            <div class="section-header">
+                <h1 class="section-title">Analytics</h1>
+                <div class="time-filter">
+                    <div class="filter-option">Today</div>
+                    <div class="filter-option active">Week</div>
+                    <div class="filter-option">Month</div>
+                    <div class="filter-option">Quarter</div>
+                    <div class="filter-option">Year</div>
+                </div>
+            </div>
+            
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-title">TOTAL USERS</div>
+                        <div class="stat-icon icon-users">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">12,458</div>
+                    <div class="stat-change change-positive">
+                        <i class="fas fa-arrow-up"></i> 12.5% from last week
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-title">SESSIONS</div>
+                        <div class="stat-icon icon-sessions">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">47,885</div>
+                    <div class="stat-change change-positive">
+                        <i class="fas fa-arrow-up"></i> 7.3% from last week
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-title">BOUNCE RATE</div>
+                        <div class="stat-icon icon-bounce">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">32.16%</div>
+                    <div class="stat-change change-negative">
+                        <i class="fas fa-arrow-down"></i> 2.1% from last week
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-title">SESSION DURATION</div>
+                        <div class="stat-icon icon-duration">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">3m 42s</div>
+                    <div class="stat-change change-positive">
+                        <i class="fas fa-arrow-up"></i> 14.8% from last week
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Charts Section -->
+            <div class="charts-container">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div class="chart-title">User Growth</div>
+                        <div class="chart-actions">
+                            <div class="chart-action"><i class="fas fa-download"></i></div>
+                            <div class="chart-action"><i class="fas fa-expand"></i></div>
+                        </div>
+                    </div>
+                        <canvas id="userGrowthChart" height="200"></canvas>
+                </div>
+                
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div class="chart-title">Engagement Metrics</div>
+                        <div class="chart-actions">
+                            <div class="chart-action"><i class="fas fa-download"></i></div>
+                            <div class="chart-action"><i class="fas fa-expand"></i></div>
+                        </div>
+                    </div>
+                    <canvas id="engagementChart" height="200"></canvas>
+                </div>
+            </div>
+            
+            <!-- Traffic Sources -->
+            <div class="traffic-card">
+                <div class="chart-header">
+                    <div class="chart-title">Traffic Sources</div>
+                    <div class="chart-actions">
+                        <div class="chart-action"><i class="fas fa-download"></i></div>
+                        <div class="chart-action"><i class="fas fa-expand"></i></div>
+                    </div>
+                </div>
+                
+                <ul class="traffic-list">
+                    <li class="traffic-item">
+                        <div class="traffic-source">
+                            <div class="traffic-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <div class="traffic-name">Organic Search</div>
+                        </div>
+                        <div class="traffic-stats">
+                            <div class="traffic-bar">
+                                <div class="bar-fill bar-organic"></div>
+                            </div>
+                            <div class="traffic-value">45.2%</div>
+                        </div>
+                    </li>
+                    
+                    <li class="traffic-item">
+                        <div class="traffic-source">
+                            <div class="traffic-icon">
+                                <i class="fas fa-directory"></i>
+                            </div>
+                            <div class="traffic-name">Direct</div>
+                        </div>
+                        <div class="traffic-stats">
+                            <div class="traffic-bar">
+                                <div class="bar-fill bar-direct"></div>
+                            </div>
+                            <div class="traffic-value">30.7%</div>
+                        </div>
+                    </li>
+                    
+                    <li class="traffic-item">
+                        <div class="traffic-source">
+                            <div class="traffic-icon">
+                                <i class="fas fa-share-alt"></i>
+                            </div>
+                            <div class="traffic-name">Social Media</div>
+                        </div>
+                        <div class="traffic-stats">
+                            <div class="traffic-bar">
+                                <div class="bar-fill bar-social"></div>
+                            </div>
+                            <div class="traffic-value">15.4%</div>
+                        </div>
+                    </li>
+                    
+                    <li class="traffic-item">
+                        <div class="traffic-source">
+                            <div class="traffic-icon">
+                                <i class="fas fa-link"></i>
+                            </div>
+                            <div class="traffic-name">Referral</div>
+                        </div>
+                        <div class="traffic-stats">
+                            <div class="traffic-bar">
+                                <div class="bar-fill bar-referral"></div>
+                            </div>
+                            <div class="traffic-value">8.7%</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- KPIs, Trends, Export Button -->
+        <div class="invoices-content">
+            <div class="section-header">
+                <h1 class="section-title">Analytics</h1>
+                <div class="table-actions">
+                    <div class="table-action" onclick="exportAnalytics('pdf')">
+                        <i class="fas fa-file-pdf"></i> Export PDF
+                    </div>
+                    <div class="table-action" onclick="exportAnalytics('excel')">
+                        <i class="fas fa-file-excel"></i> Export Excel
+                    </div>
+                </div>
+            </div>
+            <div style="background:white; border-radius:12px; padding:30px;">
+                <h3>Monthly Trends</h3>
+                <canvas id="monthlyTrendsChart" height="80"></canvas>
+            </div>
+            <div style="background:white; border-radius:12px; padding:30px; margin-top:30px;">
+                <h3>Yearly KPIs</h3>
+                <canvas id="yearlyKPIsChart" height="80"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Responsive interactions: sidebar toggle with backdrop, close on nav click, and ESC to close
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebar = document.querySelector('.sidebar');
+            const menuBtn = document.querySelector('.menu-btn');
+            const navItems = document.querySelectorAll('.nav-item');
+
+            // Create backdrop element for mobile
+            let backdrop = document.querySelector('.backdrop');
+            if (!backdrop) {
+                backdrop = document.createElement('div');
+                backdrop.className = 'backdrop';
+                document.body.appendChild(backdrop);
+            }
+
+            function openSidebar() {
+                sidebar.classList.add('active');
+                backdrop.classList.add('active');
+                document.documentElement.classList.add('no-scroll');
+                document.body.classList.add('no-scroll');
+            }
+
+            function closeSidebar() {
+                sidebar.classList.remove('active');
+                backdrop.classList.remove('active');
+                document.documentElement.classList.remove('no-scroll');
+                document.body.classList.remove('no-scroll');
+            }
+
+            if (menuBtn) {
+                menuBtn.addEventListener('click', function() {
+                    if (sidebar.classList.contains('active')) closeSidebar();
+                    else openSidebar();
+                });
+            }
+
+            // Clicking backdrop closes sidebar
+            backdrop.addEventListener('click', closeSidebar);
+
+            // Close sidebar when selecting a nav item on narrow screens
+            navItems.forEach(item => item.addEventListener('click', () => {
+                if (window.innerWidth <= 1024) closeSidebar();
+            }));
+
+            // ESC to close
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' || e.key === 'Esc') closeSidebar();
+            });
+
+            // Handle time filter selection
+            const filterOptions = document.querySelectorAll('.filter-option');
+            filterOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    filterOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        });
+
+        function exportAnalytics(type) {
+            alert('Exporting analytics as ' + type.toUpperCase());
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="assets/common.js"></script>
+    <script>
+        (function(){
+            // Configuration: set WS_URL to your websocket server if you have one.
+            // Example: const WS_URL = 'ws://localhost:8080';
+            const WS_URL = '';
+
+            function createLineChart(ctx, label, color) {
+                return new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: [],
+                        datasets: [{
+                            label: label,
+                            data: [],
+                            borderColor: color,
+                            backgroundColor: color + '33',
+                            fill: true,
+                            tension: 0.2,
+                            pointRadius: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        animation: false,
+                        plugins: { legend: { display: true } },
+                        scales: {
+                            x: { type: 'category', ticks: { maxRotation: 0 } },
+                            y: { beginAtZero: true }
+                        }
+                    }
+                });
+            }
+
+            function pushData(chart, val) {
+                const now = new Date();
+                const time = now.toLocaleTimeString();
+                chart.data.labels.push(time);
+                chart.data.datasets[0].data.push(val);
+                // keep last 60 points
+                if (chart.data.labels.length > 60) {
+                    chart.data.labels.shift();
+                    chart.data.datasets[0].data.shift();
+                }
+                chart.update('none');
+            }
+
+            // Get canvases (some exist lower on the page)
+            const userCanvas = document.getElementById('userGrowthChart');
+            const engagementCanvas = document.getElementById('engagementChart');
+            const monthlyCanvas = document.getElementById('monthlyTrendsChart');
+            const yearlyCanvas = document.getElementById('yearlyKPIsChart');
+
+            if (!userCanvas || !engagementCanvas) return;
+
+            const userChart = createLineChart(userCanvas.getContext('2d'), 'Users', '#6C5CE7');
+            const engagementChart = createLineChart(engagementCanvas.getContext('2d'), 'Engagement', '#00B894');
+            const monthlyChart = monthlyCanvas ? createLineChart(monthlyCanvas.getContext('2d'), 'Monthly', '#FDCB6E') : null;
+            const yearlyChart = yearlyCanvas ? createLineChart(yearlyCanvas.getContext('2d'), 'Yearly', '#74b9ff') : null;
+
+            function startSimulated() {
+                console.log('Realtime charts: using simulated data');
+                setInterval(() => {
+                    pushData(userChart, Math.floor(100 + Math.random() * 200));
+                    pushData(engagementChart, Math.floor(Math.random() * 100));
+                    if (monthlyChart) pushData(monthlyChart, Math.floor(500 + Math.random() * 500));
+                    if (yearlyChart) pushData(yearlyChart, Math.floor(5000 + Math.random() * 2000));
+                }, 1000);
+            }
+
+            if (WS_URL) {
+                try {
+                    const ws = new WebSocket(WS_URL);
+                    ws.onopen = () => console.log('Realtime charts: websocket connected');
+                    ws.onmessage = (evt) => {
+                        try {
+                            const msg = JSON.parse(evt.data);
+                            if (msg.user != null) pushData(userChart, msg.user);
+                            if (msg.engagement != null) pushData(engagementChart, msg.engagement);
+                            if (msg.monthly != null && monthlyChart) pushData(monthlyChart, msg.monthly);
+                            if (msg.yearly != null && yearlyChart) pushData(yearlyChart, msg.yearly);
+                        } catch (err) { console.warn('Realtime charts: invalid message', err); }
+                    };
+                    ws.onclose = () => { console.log('Realtime charts: websocket closed - falling back to simulated'); startSimulated(); };
+                    ws.onerror = (e) => { console.warn('Realtime charts: websocket error', e); ws.close(); };
+                } catch (e) { console.warn('Realtime charts: websocket init failed', e); startSimulated(); }
+            } else {
+                startSimulated();
+            }
+        })();
+    </script>
+</body>
+</html>

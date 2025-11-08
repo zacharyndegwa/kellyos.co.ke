@@ -1,0 +1,34 @@
+<div class="main-content">
+    <div class="invoices-content">
+        <div class="section-header">
+            <h1 class="section-title">Settings</h1>
+        </div>
+        <div style="background:white; border-radius:12px; padding:30px;">
+            <h3>Branding & Invoice Templates</h3>
+            <input type="file" id="brandLogoUpload" accept="image/*">
+            <button class="modal-btn primary" onclick="saveBranding()">Save Branding</button>
+        </div>
+        <div style="background:white; border-radius:12px; padding:30px; margin-top:30px;">
+            <h3>Currency & Tax Rates</h3>
+            <select>
+                <option>USD</option>
+                <option>KES</option>
+                <option>EUR</option>
+            </select>
+            <input type="number" placeholder="Tax Rate (%)" value="16">
+            <button class="modal-btn primary">Save</button>
+        </div>
+        <div style="background:white; border-radius:12px; padding:30px; margin-top:30px;">
+            <h3>Payment Integrations</h3>
+            <label><input type="checkbox" checked> Enable Stripe</label>
+            <label><input type="checkbox"> Enable M-Pesa</label>
+            <label><input type="checkbox"> Enable PayPal</label>
+            <button class="modal-btn primary">Save Integrations</button>
+        </div>
+    </div>
+</div>
+<script>
+function saveBranding() {
+    alert('Branding saved!');
+}
+</script>
